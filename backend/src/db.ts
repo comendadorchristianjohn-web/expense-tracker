@@ -1,4 +1,9 @@
 import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
 
-// Standard PrismaClient — connects via DATABASE_URL env var (PostgreSQL on Supabase)
-export const prisma = new PrismaClient();
+// Prisma 7 requires a database adapter — using pg for PostgreSQL (Supabase)
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const adapter = new PrismaPg(pool);
+export const prisma = new PrismaClient({ adapter });
+
