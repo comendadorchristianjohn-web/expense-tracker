@@ -36,8 +36,8 @@ async function startServer() {
     await prisma.user.findFirst();
     console.log("Database connection established successfully.");
     
-    app.listen(PORT, () => {
-      console.log(`Server is running on http://localhost:${PORT}`);
+    app.listen(Number(PORT), "0.0.0.0", () => {
+      console.log(`Server is running on port ${PORT} (bound to 0.0.0.0)`);
     });
   } catch (error) {
     console.error("Database connection failed. Make sure to run database migrations first.", error);
