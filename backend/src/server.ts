@@ -16,7 +16,7 @@ const corsOptions = {
   credentials: true,
 };
 app.use(cors(corsOptions));
-app.options("*", cors(corsOptions)); // Enable pre-flight request response for all routes
+app.options("/*", cors(corsOptions)); // Enable pre-flight request response for all routes
 
 // Parse JSON request bodies
 app.use(express.json());
