@@ -11,10 +11,12 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Enable CORS — allow request origins dynamically
-app.use(cors({
+const corsOptions = {
   origin: true, // This reflects the request origin, allowing all sites while still supporting credentials
   credentials: true,
-}));
+};
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions)); // Enable pre-flight request response for all routes
 
 // Parse JSON request bodies
 app.use(express.json());
