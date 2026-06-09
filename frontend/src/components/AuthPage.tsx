@@ -356,16 +356,6 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
             )}
           </button>
         </form>
-
-        {/* Demo Account Tip */}
-        {isLogin && (
-          <div className="mt-6 p-3 rounded-xl border border-slate-100 bg-slate-50 text-center">
-            <p className="text-[10px] text-slate-400 font-medium leading-relaxed">
-              💡 Demo credentials:<br />
-              Email: <span className="text-violet-500 font-bold">john.doe@example.com</span> / Password: <span className="text-violet-500 font-bold">password123</span>
-            </p>
-          </div>
-        )}
       </div>
 
       {/* Google/Apple simulated popup modal */}
