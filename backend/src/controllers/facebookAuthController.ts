@@ -34,7 +34,7 @@ export const facebookLogin = async (req: Request, res: Response) => {
         );
 
         if (!response.ok) {
-          const errData = await response.json();
+          const errData: any = await response.json();
           throw new Error(errData?.error?.message || "Failed to fetch user from Facebook");
         }
 
