@@ -11,16 +11,23 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Enable CORS — allow local dev + production Vercel frontend + preview URLs
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://expense-tracker-six-delta-58.vercel.app",
+  process.env.FRONTEND_URL || ""
+];
+
 app.use(cors({
   origin: (origin, callback) => {
-    const allowedOrigins = [
-      "http://localhost:3000",
-      process.env.FRONTEND_URL || "",
-    ];
-    if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
+    // If no origin (like mobile apps or curl), allow it
+    if (!origin) return callback(null, true);
+    
+    // Check if origin is in the allowed list or is a Vercel preview domain
+    const isAllowed = allowedOrigins.includes(origin) || origin.endsWith(".vercel.app");
+    if (isAllowed) {
       callback(null, true);
     } else {
-      callback(new Error("Not allowed by CORS"));
+      callback(new Error(`Origin ${origin} not allowed by CORS`));
     }
   },
   credentials: true,
