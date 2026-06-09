@@ -10,12 +10,19 @@ import { prisma } from "./db";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Enable CORS — allow local dev + production Vercel frontend
+// Enable CORS — allow local dev + production Vercel frontend + preview URLs
 app.use(cors({
-  origin: [
-    "http://localhost:3000",
-    process.env.FRONTEND_URL || "",
-  ],
+  origin: (origin, callback) => {
+    const allowedOrigins = [
+      "http://localhost:3000",
+      process.env.FRONTEND_URL || "",
+    ];
+    if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
   credentials: true,
 }));
 
