@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Sparkles, BarChart3, Target, ShieldCheck } from "lucide-react";
 import AnimatedContent from "./AnimatedContent";
@@ -15,6 +15,52 @@ interface AuthPageProps {
 
 export default function AuthPage({ onSuccess }: AuthPageProps) {
   const router = useRouter();
+  const [activeCard, setActiveCard] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveCard((prev) => (prev + 1) % 3);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // position = 0 (front), 1 (middle), 2 (back)
+  const getCardPosition = (cardIndex: number) => {
+    const pos = (cardIndex - activeCard + 3) % 3;
+    if (pos === 0) return {
+      top: "34%", right: "12%",
+      transform: "perspective(1200px) rotateY(-4deg) rotateX(2deg) translateZ(0px)",
+      opacity: 1, zIndex: 20,
+      borderColor: "rgba(139,92,246,0.4)",
+      boxShadow: "0 30px 80px rgba(109,40,217,0.35), 0 0 0 1px rgba(139,92,246,0.2)",
+      imgFilter: "brightness(1) saturate(1)",
+      headerBg: "rgba(124,58,237,0.15)", headerBorder: "rgba(139,92,246,0.3)",
+    };
+    if (pos === 1) return {
+      top: "18%", right: "5%",
+      transform: "perspective(1200px) rotateY(-6deg) rotateX(3deg) translateZ(-30px)",
+      opacity: 0.75, zIndex: 10,
+      borderColor: "rgba(139,92,246,0.25)",
+      boxShadow: "0 25px 70px rgba(0,0,0,0.65)",
+      imgFilter: "brightness(0.6) saturate(0.8)",
+      headerBg: "rgba(124,58,237,0.1)", headerBorder: "rgba(139,92,246,0.2)",
+    };
+    return {
+      top: "2%", right: "-2%",
+      transform: "perspective(1200px) rotateY(-8deg) rotateX(4deg) translateZ(-80px)",
+      opacity: 0.45, zIndex: 0,
+      borderColor: "rgba(139,92,246,0.12)",
+      boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
+      imgFilter: "brightness(0.35) saturate(0.5)",
+      headerBg: "rgba(124,58,237,0.06)", headerBorder: "rgba(139,92,246,0.1)",
+    };
+  };
+
+  const cards = [
+    { icon: <BarChart3 className="w-4 h-4" style={{ color: "#a855f7" }} />, label: "Real-time Tracking", sub: "Live Dashboard", img: "/app-screenshot-1.png" },
+    { icon: <Target className="w-4 h-4" style={{ color: "#a855f7" }} />, label: "Smart Budgets", sub: "Set & Track Goals", img: "/app-screenshot-2.png" },
+    { icon: <ShieldCheck className="w-4 h-4" style={{ color: "#a855f7" }} />, label: "Data Security", sub: "Encrypted & Private", img: "/app-screenshot-3.png" },
+  ];
 
   return (
     <div className="relative min-h-screen font-sans overflow-x-hidden" style={{ background: "#0c0a14" }}>
@@ -97,65 +143,41 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
             <div className="lg:col-span-7 xl:col-span-7 w-full h-[500px] sm:h-[600px] lg:h-[720px] relative pt-10 lg:pt-0">
               <AnimatedContent direction="vertical" distance={40} duration={0.8} delay={0.3} className="h-full w-full">
                 <div className="relative h-full w-full">
-
-                  {/* Card 3 — back (most receded) */}
-                  <div className="absolute rounded-2xl overflow-hidden border shadow-2xl"
-                    style={{
-                      width: "82%", aspectRatio: "16/10",
-                      top: "2%", right: "-2%",
-                      transform: "perspective(1200px) rotateY(-8deg) rotateX(4deg) translateZ(-80px)",
-                      background: "#13101f",
-                      borderColor: "rgba(139,92,246,0.15)",
-                      boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
-                      opacity: 0.5,
-                    }}>
-                    <div className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: "rgba(139,92,246,0.15)", background: "rgba(124,58,237,0.08)" }}>
-                      <ShieldCheck className="w-4 h-4" style={{ color: "#a855f7" }} />
-                      <span className="text-xs font-semibold" style={{ color: "#c084fc" }}>Data Security</span>
-                      <span className="ml-auto text-[10px]" style={{ color: "rgba(203,213,225,0.4)" }}>Encrypted & Private</span>
-                    </div>
-                    <img src="/app-screenshot-3.png" alt="App Screenshot 3" className="w-full h-full object-cover" style={{ filter: "brightness(0.4) saturate(0.6)" }} />
-                  </div>
-
-                  {/* Card 2 — middle */}
-                  <div className="absolute rounded-2xl overflow-hidden border shadow-2xl"
-                    style={{
-                      width: "82%", aspectRatio: "16/10",
-                      top: "18%", right: "5%",
-                      transform: "perspective(1200px) rotateY(-6deg) rotateX(3deg) translateZ(-30px)",
-                      background: "#13101f",
-                      borderColor: "rgba(139,92,246,0.25)",
-                      boxShadow: "0 25px 70px rgba(0,0,0,0.65)",
-                      opacity: 0.75,
-                      zIndex: 10,
-                    }}>
-                    <div className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: "rgba(139,92,246,0.2)", background: "rgba(124,58,237,0.1)" }}>
-                      <Target className="w-4 h-4" style={{ color: "#a855f7" }} />
-                      <span className="text-xs font-semibold" style={{ color: "#c084fc" }}>Smart Budgets</span>
-                      <span className="ml-auto text-[10px]" style={{ color: "rgba(203,213,225,0.4)" }}>Set & Track Goals</span>
-                    </div>
-                    <img src="/app-screenshot-2.png" alt="App Screenshot 2" className="w-full h-full object-cover" style={{ filter: "brightness(0.6) saturate(0.8)" }} />
-                  </div>
-
-                  {/* Card 1 — front (most prominent) */}
-                  <div className="absolute rounded-2xl overflow-hidden border"
-                    style={{
-                      width: "82%", aspectRatio: "16/10",
-                      top: "34%", right: "12%",
-                      transform: "perspective(1200px) rotateY(-4deg) rotateX(2deg)",
-                      background: "#13101f",
-                      borderColor: "rgba(139,92,246,0.4)",
-                      boxShadow: "0 30px 80px rgba(109,40,217,0.35), 0 0 0 1px rgba(139,92,246,0.2)",
-                      zIndex: 20,
-                    }}>
-                    <div className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: "rgba(139,92,246,0.3)", background: "rgba(124,58,237,0.15)" }}>
-                      <BarChart3 className="w-4 h-4" style={{ color: "#a855f7" }} />
-                      <span className="text-xs font-semibold" style={{ color: "#c084fc" }}>Real-time Tracking</span>
-                      <span className="ml-auto text-[10px]" style={{ color: "rgba(203,213,225,0.5)" }}>Live Dashboard</span>
-                    </div>
-                    <img src="/app-screenshot-1.png" alt="App Screenshot 1" className="w-full h-full object-cover" />
-                  </div>
-
+                  {cards.map((card, i) => {
+                    const pos = getCardPosition(i);
+                    return (
+                      <div
+                        key={i}
+                        className="absolute rounded-2xl overflow-hidden border"
+                        style={{
+                          width: "82%", aspectRatio: "16/10",
+                          top: pos.top, right: pos.right,
+                          transform: pos.transform,
+                          opacity: pos.opacity,
+                          zIndex: pos.zIndex,
+                          background: "#13101f",
+                          borderColor: pos.borderColor,
+                          boxShadow: pos.boxShadow,
+                          transition: "all 0.8s cubic-bezier(0.4, 0, 0.2, 1)",
+                        }}
+                      >
+                        <div
+                          className="flex items-center gap-3 px-4 py-3 border-b"
+                          style={{ borderColor: pos.headerBorder, background: pos.headerBg, transition: "all 0.8s ease" }}
+                        >
+                          {card.icon}
+                          <span className="text-xs font-semibold" style={{ color: "#c084fc" }}>{card.label}</span>
+                          <span className="ml-auto text-[10px]" style={{ color: "rgba(203,213,225,0.4)" }}>{card.sub}</span>
+                        </div>
+                        <img
+                          src={card.img}
+                          alt={card.label}
+                          className="w-full h-full object-cover"
+                          style={{ filter: pos.imgFilter, transition: "filter 0.8s ease" }}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
               </AnimatedContent>
             </div>
