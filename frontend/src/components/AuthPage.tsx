@@ -197,7 +197,7 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="relative z-10 overflow-hidden" style={{ background: "#9400D3" }}>
+      <section id="contact" className="relative z-10 overflow-hidden" style={{ background: "#ffffff" }}>
         
         {/* ContactUs sits on top of the animation */}
         <div className="relative z-10">
