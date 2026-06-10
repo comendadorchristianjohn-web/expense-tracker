@@ -36,11 +36,11 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
         ]}
       />
       {/* Hero / Landing Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center relative z-10 overflow-hidden" style={{ background: "#0c0a14" }}>
-        {/* Purple glow orbs */}
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none" aria-hidden="true">
-          <div style={{ position: "absolute", top: "10%", left: "-5%", width: "500px", height: "500px", background: "radial-gradient(circle, rgba(109,40,217,0.25) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(40px)" }} />
-          <div style={{ position: "absolute", bottom: "10%", right: "-5%", width: "400px", height: "400px", background: "radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(40px)" }} />
+      <section id="home" className="min-h-screen flex items-center justify-center relative z-10 overflow-hidden animate-gradient-xy" style={{ background: "linear-gradient(135deg, #4c1d95, #7c3aed, #4c1d95, #2e1065)", backgroundSize: "400% 400%" }}>
+        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[60%] bg-violet-400 rounded-full mix-blend-overlay filter blur-[120px] opacity-40 animate-blob"></div>
+          <div className="absolute top-[10%] -right-[10%] w-[40%] h-[50%] bg-purple-300 rounded-full mix-blend-overlay filter blur-[120px] opacity-30 animate-blob animation-delay-2000"></div>
+          <div className="absolute -bottom-[20%] left-[20%] w-[60%] h-[50%] bg-fuchsia-400 rounded-full mix-blend-overlay filter blur-[120px] opacity-30 animate-blob animation-delay-4000"></div>
         </div>
 
         <div className="max-w-[1600px] mx-auto px-4 lg:px-12 xl:px-24 w-full pt-28 pb-10">
