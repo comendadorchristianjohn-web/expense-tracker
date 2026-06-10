@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { register, login, getMe, socialLogin } from "../controllers/authController";
+import { register, login, getMe, socialLogin, updateProfile } from "../controllers/authController";
 import { googleLogin } from "../controllers/googleAuthController";
 import { facebookLogin } from "../controllers/facebookAuthController";
 import { getCategories, createCategory, deleteCategory } from "../controllers/categoryController";
+import { submitContact } from "../controllers/contactController";
 import {
   getTransactions,
   createTransaction,
@@ -25,10 +26,12 @@ router.post("/auth/login", login);
 router.post("/auth/social", socialLogin);
 router.post("/auth/google", googleLogin);
 router.post("/auth/facebook", facebookLogin);
+router.post("/contact", submitContact);
 
 // Protected Routes (Require Token)
 // User Route
 router.get("/user", authenticateToken, getMe);
+router.put("/user", authenticateToken, updateProfile);
 
 // Category Routes
 router.get("/categories", authenticateToken, getCategories);

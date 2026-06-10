@@ -66,6 +66,7 @@ export const register = async (req: Request, res: Response) => {
         id: user.id,
         name: user.name,
         email: user.email,
+        avatar: user.avatar,
         createdAt: user.createdAt,
       },
     });
@@ -110,6 +111,7 @@ export const login = async (req: Request, res: Response) => {
         id: user.id,
         name: user.name,
         email: user.email,
+        avatar: user.avatar,
         createdAt: user.createdAt,
       },
     });
@@ -137,6 +139,7 @@ export const getMe = async (req: AuthenticatedRequest, res: Response) => {
       id: user.id,
       name: user.name,
       email: user.email,
+      avatar: user.avatar,
       createdAt: user.createdAt,
     });
   } catch (error: any) {
@@ -187,8 +190,37 @@ export const socialLogin = async (req: Request, res: Response) => {
         id: user.id,
         name: user.name,
         email: user.email,
+        avatar: user.avatar,
         createdAt: user.createdAt,
       },
+    });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message });
+  }
+};
+
+export const updateProfile = async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const userId = req.user?.id;
+    if (!userId) return res.status(401).json({ error: "Unauthorized" });
+
+    const { name, avatar } = req.body;
+    
+    const updateData: any = {};
+    if (name !== undefined) updateData.name = name.trim();
+    if (avatar !== undefined) updateData.avatar = avatar;
+
+    const user = await prisma.user.update({
+      where: { id: userId },
+      data: updateData,
+    });
+
+    return res.json({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      avatar: user.avatar,
+      createdAt: user.createdAt,
     });
   } catch (error: any) {
     return res.status(500).json({ error: error.message });

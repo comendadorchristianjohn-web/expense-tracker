@@ -11,6 +11,7 @@ model User {
   name         String
   email        String        @unique
   passwordHash String
+  avatar       String?       @db.Text
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
   transactions Transaction[]
@@ -59,4 +60,12 @@ model Budget {
   updatedAt   DateTime @updatedAt
 
   @@unique([userId, categoryId, month, year])
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
 }

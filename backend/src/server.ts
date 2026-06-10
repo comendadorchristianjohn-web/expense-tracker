@@ -16,10 +16,10 @@ const corsOptions = {
   credentials: true,
 };
 app.use(cors(corsOptions));
-app.options(/(.*)/, cors(corsOptions)); // Enable pre-flight request response for all routes using standard regex
+app.options("*", cors(corsOptions)); // Enable pre-flight request response for all routes
 
 // Parse JSON request bodies
-app.use(express.json());
+app.use(express.json({ limit: "5mb" }));
 
 // Main Router
 app.use("/api", apiRoutes);
