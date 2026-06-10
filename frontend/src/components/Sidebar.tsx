@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { History, User as UserIcon, LogOut, ChevronDown, Wallet, Pencil } from "lucide-react";
-import { User } from "../lib/api";
+import { User, api } from "../lib/api";
 import AnimatedList from "./AnimatedList";
 import ProfileModal from "./ProfileModal";
 
@@ -139,9 +139,14 @@ export default function Sidebar({ activeTab, setActiveTab, user, currency, setCu
                 enableArrowNavigation={true}
                 displayScrollbar={false}
                 className="max-h-52 py-1"
-                onItemSelect={(code) => {
+                onItemSelect={async (code) => {
                   setCurrency(code);
                   setCurrencyOpen(false);
+                  try {
+                    await api.updateProfile({ currency: code });
+                  } catch (err) {
+                    console.error("Failed to update currency preference:", err);
+                  }
                 }}
                 renderItem={(code, _index, selected) => {
                   const c = CURRENCIES.find((x) => x.code === code)!;

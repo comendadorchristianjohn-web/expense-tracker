@@ -67,6 +67,7 @@ export const register = async (req: Request, res: Response) => {
         name: user.name,
         email: user.email,
         avatar: user.avatar,
+        currency: user.currency,
         createdAt: user.createdAt,
       },
     });
@@ -112,6 +113,7 @@ export const login = async (req: Request, res: Response) => {
         name: user.name,
         email: user.email,
         avatar: user.avatar,
+        currency: user.currency,
         createdAt: user.createdAt,
       },
     });
@@ -140,6 +142,7 @@ export const getMe = async (req: AuthenticatedRequest, res: Response) => {
       name: user.name,
       email: user.email,
       avatar: user.avatar,
+      currency: user.currency,
       createdAt: user.createdAt,
     });
   } catch (error: any) {
@@ -191,6 +194,7 @@ export const socialLogin = async (req: Request, res: Response) => {
         name: user.name,
         email: user.email,
         avatar: user.avatar,
+        currency: user.currency,
         createdAt: user.createdAt,
       },
     });
@@ -204,11 +208,12 @@ export const updateProfile = async (req: AuthenticatedRequest, res: Response) =>
     const userId = req.user?.id;
     if (!userId) return res.status(401).json({ error: "Unauthorized" });
 
-    const { name, avatar } = req.body;
+    const { name, avatar, currency } = req.body;
     
     const updateData: any = {};
     if (name !== undefined) updateData.name = name.trim();
     if (avatar !== undefined) updateData.avatar = avatar;
+    if (currency !== undefined) updateData.currency = currency;
 
     const user = await prisma.user.update({
       where: { id: userId },
@@ -220,6 +225,7 @@ export const updateProfile = async (req: AuthenticatedRequest, res: Response) =>
       name: user.name,
       email: user.email,
       avatar: user.avatar,
+      currency: user.currency,
       createdAt: user.createdAt,
     });
   } catch (error: any) {

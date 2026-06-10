@@ -40,6 +40,7 @@ export interface User {
   name: string;
   email: string;
   avatar?: string;
+  currency: string;
   createdAt: string;
 }
 
@@ -157,7 +158,7 @@ export const api = {
 
   // User
   getDefaultUser: () => request<User>("/user"),
-  updateProfile: (data: { name?: string; avatar?: string }) =>
+  updateProfile: (data: { name?: string; avatar?: string; currency?: string }) =>
     request<User>("/user", {
       method: "PUT",
       body: JSON.stringify(data),

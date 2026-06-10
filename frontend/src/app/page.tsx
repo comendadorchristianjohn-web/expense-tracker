@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Sidebar from "../components/Sidebar";
-import Dashboard from "../components/Dashboard";
-import AuthPage from "../components/AuthPage";
+import dynamic from "next/dynamic";
+
+const Sidebar = dynamic(() => import("../components/Sidebar"), { ssr: false });
+const Dashboard = dynamic(() => import("../components/Dashboard"), { ssr: false });
+const AuthPage = dynamic(() => import("../components/AuthPage"), { ssr: false });
 import { api, User, getStoredToken, setStoredToken } from "../lib/api";
 import { AlertCircle, RefreshCw } from "lucide-react";
 
@@ -26,6 +28,9 @@ export default function Home() {
       }
       const profile = await api.getDefaultUser();
       setUser(profile);
+      if (profile.currency) {
+        setCurrency(profile.currency);
+      }
     } catch (err: any) {
       console.error("Failed to load user:", err);
       const isAuthErr =
@@ -90,7 +95,10 @@ export default function Home() {
 
   // Show landing page if user is not authenticated
   if (!user) {
-    return <AuthPage onSuccess={(u) => setUser(u)} />
+    return <AuthPage onSuccess={(u) => {
+      setUser(u);
+      if (u.currency) setCurrency(u.currency);
+    }} />
   }
 
   return (
