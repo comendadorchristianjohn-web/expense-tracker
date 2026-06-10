@@ -36,12 +36,7 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
         ]}
       />
       {/* Hero / Landing Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center relative z-10 overflow-hidden animate-gradient-xy" style={{ background: "linear-gradient(135deg, #4c1d95, #7c3aed, #4c1d95, #2e1065)", backgroundSize: "400% 400%" }}>
-        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[60%] bg-violet-400 rounded-full mix-blend-overlay filter blur-[120px] opacity-40 animate-blob"></div>
-          <div className="absolute top-[10%] -right-[10%] w-[40%] h-[50%] bg-purple-300 rounded-full mix-blend-overlay filter blur-[120px] opacity-30 animate-blob animation-delay-2000"></div>
-          <div className="absolute -bottom-[20%] left-[20%] w-[60%] h-[50%] bg-fuchsia-400 rounded-full mix-blend-overlay filter blur-[120px] opacity-30 animate-blob animation-delay-4000"></div>
-        </div>
+      <section id="home" className="min-h-screen flex items-center justify-center relative z-10 overflow-hidden" style={{ background: "#9400D3" }}>
 
         <div className="max-w-[1600px] mx-auto px-4 lg:px-12 xl:px-24 w-full pt-28 pb-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center w-full">
@@ -202,12 +197,7 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="relative z-10 overflow-hidden animate-gradient-xy" style={{ background: "linear-gradient(135deg, #4c1d95, #7c3aed, #4c1d95, #2e1065)", backgroundSize: "400% 400%" }}>
-        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[60%] bg-violet-400 rounded-full mix-blend-overlay filter blur-[120px] opacity-40 animate-blob"></div>
-          <div className="absolute top-[10%] -right-[10%] w-[40%] h-[50%] bg-purple-300 rounded-full mix-blend-overlay filter blur-[120px] opacity-30 animate-blob animation-delay-2000"></div>
-          <div className="absolute -bottom-[20%] left-[20%] w-[60%] h-[50%] bg-fuchsia-400 rounded-full mix-blend-overlay filter blur-[120px] opacity-30 animate-blob animation-delay-4000"></div>
-        </div>
+      <section id="contact" className="relative z-10 overflow-hidden" style={{ background: "#9400D3" }}>
         
         {/* ContactUs sits on top of the animation */}
         <div className="relative z-10">
