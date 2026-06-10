@@ -21,7 +21,7 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
     <div className="relative min-h-screen font-sans overflow-x-hidden" style={{ background: "#0c0a14" }}>
       <StaggeredMenu
         isFixed={true}
-        menuButtonColor="#0f172a"
+        menuButtonColor="#ffffff"
         openMenuButtonColor="#ffffff"
         colors={["#6d28d9", "#7c3aed"]}
         accentColor="#7c3aed"
@@ -36,7 +36,12 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
         ]}
       />
       {/* Hero / Landing Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center relative z-10 overflow-hidden" style={{ background: "#ffffff" }}>
+      <section id="home" className="min-h-screen flex items-center justify-center relative z-10 overflow-hidden animate-gradient-xy" style={{ background: "linear-gradient(135deg, #4c1d95, #7c3aed, #4c1d95, #2e1065)", backgroundSize: "400% 400%" }}>
+        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[60%] bg-violet-400 rounded-full mix-blend-overlay filter blur-[120px] opacity-40 animate-blob"></div>
+          <div className="absolute top-[10%] -right-[10%] w-[40%] h-[50%] bg-purple-300 rounded-full mix-blend-overlay filter blur-[120px] opacity-30 animate-blob animation-delay-2000"></div>
+          <div className="absolute -bottom-[20%] left-[20%] w-[60%] h-[50%] bg-fuchsia-400 rounded-full mix-blend-overlay filter blur-[120px] opacity-30 animate-blob animation-delay-4000"></div>
+        </div>
 
         <div className="max-w-[1600px] mx-auto px-4 lg:px-12 xl:px-24 w-full pt-28 pb-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center w-full">
@@ -51,7 +56,7 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
               </AnimatedContent>
 
               <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.2}>
-                <h1 className="text-5xl sm:text-6xl lg:text-[4.5rem] xl:text-[5.5rem] font-black tracking-tighter leading-[1.05] mb-6" style={{ color: "#0f172a" }}>
+                <h1 className="text-5xl sm:text-6xl lg:text-[4.5rem] xl:text-[5.5rem] font-black tracking-tighter leading-[1.05] mb-6" style={{ color: "#f8fafc" }}>
                   Master your money with{" "}
                   <span style={{ background: "linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #c084fc 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                     ApexWealth.
@@ -60,7 +65,7 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
               </AnimatedContent>
 
               <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.3}>
-                <p className="text-lg mb-10 max-w-xl leading-relaxed" style={{ color: "#475569" }}>
+                <p className="text-lg mb-10 max-w-xl leading-relaxed" style={{ color: "rgba(203,213,225,0.7)" }}>
                   ApexWealth's all-in-one expense tracking platform helps you increase savings, manage budgets, and achieve your financial goals every day.
                 </p>
               </AnimatedContent>
@@ -79,9 +84,9 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
                   <button
                     onClick={() => router.push('/auth?mode=login')}
                     className="px-8 py-4 rounded-2xl font-bold text-sm transition-all shadow-sm cursor-pointer"
-                    style={{ background: "rgba(0,0,0,0.03)", borderColor: "rgba(148,163,184,0.4)", border: "1px solid rgba(148,163,184,0.4)", color: "#334155" }}
-                    onMouseEnter={e => { e.currentTarget.style.background = "rgba(0,0,0,0.06)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.background = "rgba(0,0,0,0.03)"; }}
+                    style={{ background: "rgba(255,255,255,0.06)", borderColor: "rgba(139,92,246,0.4)", border: "1px solid rgba(139,92,246,0.4)", color: "#e2e8f0" }}
+                    onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
                   >
                     Sign In
                   </button>
