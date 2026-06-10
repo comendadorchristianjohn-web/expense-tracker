@@ -30,9 +30,8 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
           { label: 'Contact Us', ariaLabel: 'Contact Us', link: '#contact' }
         ]}
         socialItems={[
-          { label: 'GitHub', link: '#' },
-          { label: 'Twitter', link: '#' },
-          { label: 'LinkedIn', link: '#' }
+          { label: 'GitHub', link: 'https://github.com/comendadorchristianjohn-web' },
+          { label: 'LinkedIn', link: 'https://www.linkedin.com/in/christian-john-comendador-a12b2534b/' }
         ]}
       />
       {/* Hero / Landing Section */}
