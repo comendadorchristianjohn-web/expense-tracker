@@ -421,7 +421,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         >
           <div className="sm-logo flex items-center select-none pointer-events-auto" aria-label="Logo">
             {logoText && (
-              <span className={`text-xl font-black tracking-tight ${open ? 'text-slate-800' : 'text-slate-800'}`}>
+              <span className={`text-xl font-black tracking-tight ${open ? 'text-slate-800' : 'text-white'}`}>
                 {logoText}
               </span>
             )}

@@ -49,9 +49,9 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
             {/* Left: Text Content — same info, dark-theme styling */}
             <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left z-10">
               <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.1}>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border" style={{ background: "rgba(124,58,237,0.12)", borderColor: "rgba(139,92,246,0.35)" }}>
-                  <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#a855f7" }}></span>
-                  <span className="text-xs font-bold tracking-widest uppercase" style={{ color: "#c084fc" }}>Smart Financial Tracking</span>
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border" style={{ background: "rgba(255,255,255,0.1)", borderColor: "rgba(255,255,255,0.2)" }}>
+                  <span className="w-2 h-2 rounded-full animate-pulse bg-white"></span>
+                  <span className="text-xs font-bold tracking-widest uppercase text-white">Smart Financial Tracking</span>
                 </div>
               </AnimatedContent>
 
