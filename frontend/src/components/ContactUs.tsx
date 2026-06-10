@@ -19,11 +19,28 @@ export default function ContactUs() {
     setSuccess(false);
 
     try {
-      await api.submitContactForm({ name, email, message });
-      setSuccess(true);
-      setName('');
-      setEmail('');
-      setMessage('');
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "03fdfab5-7abf-465f-a8cd-eec05d9c7a93",
+          name,
+          email,
+          message,
+        }),
+      });
+      const result = await response.json();
+      if (result.success) {
+        setSuccess(true);
+        setName('');
+        setEmail('');
+        setMessage('');
+      } else {
+        setError(result.message || 'Failed to send message. Please try again.');
+      }
     } catch (err: any) {
       setError(err.message || 'Failed to send message. Please try again.');
     } finally {
