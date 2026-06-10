@@ -1,4 +1,8 @@
 const getBaseUrl = () => {
+  if (typeof window !== "undefined" && window.location.hostname.includes("vercel.app")) {
+    return "https://expense-tracker-5mf6.onrender.com/api";
+  }
+
   const defaultUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
   if (typeof window !== "undefined") {
     // If accessing via local network IP (e.g. 192.168.x.x) from a new device,
