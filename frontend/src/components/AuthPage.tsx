@@ -20,8 +20,8 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
     <div className="relative min-h-screen font-sans overflow-x-hidden bg-white">
       <StaggeredMenu
         isFixed={true}
-        menuButtonColor="#0f172a"
-        openMenuButtonColor="#000"
+        menuButtonColor="#ffffff"
+        openMenuButtonColor="#ffffff"
         colors={["#6d28d9", "#7c3aed"]}
         accentColor="#7c3aed"
         items={[
@@ -35,72 +35,91 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
         ]}
       />
       {/* Hero / Landing Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center px-4 lg:px-12 xl:px-24 relative z-10 pt-28 pb-10 max-w-[1600px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center w-full">
-          {/* Left: Text Content */}
-          <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left">
-            <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 shadow-sm border" style={{ background: "rgba(109,40,217,0.08)", borderColor: "rgba(139,92,246,0.3)" }}>
-                <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#7c3aed" }}></span>
-                <span className="text-xs font-bold tracking-wide uppercase" style={{ color: "#6d28d9" }}>Smart Financial Tracking</span>
-              </div>
-            </AnimatedContent>
+      <section id="home" className="min-h-screen flex items-center justify-center relative z-10 pt-28 pb-10 bg-[#0A0A0A] overflow-hidden">
+        {/* Subtle radial glow background */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#2a1b54] rounded-full mix-blend-screen filter blur-[120px] opacity-40 pointer-events-none"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#1a1130] rounded-full mix-blend-screen filter blur-[120px] opacity-30 pointer-events-none"></div>
 
-            <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.2}>
-              <h1 className="text-5xl sm:text-6xl lg:text-[4.5rem] xl:text-[5.5rem] font-black text-slate-900 tracking-tighter leading-[1.05] mb-6">
-                Master your money with{" "}
-                <span style={{ background: "linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #c084fc 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-                  ApexWealth.
-                </span>
-              </h1>
-            </AnimatedContent>
+        <div className="max-w-[1600px] mx-auto px-4 lg:px-12 xl:px-24 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center w-full">
+            
+            {/* Left: Text Content (Architech Style) */}
+            <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left z-10">
+              <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.1}>
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-12 shadow-sm border border-white/10 bg-white/5 backdrop-blur-md">
+                  <span className="text-[11px] font-medium tracking-wide text-gray-300">Trusted by developers worldwide</span>
+                  <div className="w-4 h-4 text-gray-400">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+                  </div>
+                </div>
+              </AnimatedContent>
 
-            <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.3}>
-              <p className="text-lg text-slate-500 mb-10 max-w-xl leading-relaxed">
-                ApexWealth's all-in-one expense tracking platform helps you increase savings, manage budgets, and achieve your financial goals every day.
-              </p>
-            </AnimatedContent>
+              <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.2}>
+                <h1 className="text-6xl sm:text-7xl lg:text-[6rem] xl:text-[7rem] font-medium text-white tracking-tight leading-none mb-6">
+                  1,470<span className="text-gray-400 ml-2">+</span>
+                </h1>
+              </AnimatedContent>
 
-            <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.4}>
-              <div className="flex flex-row items-center gap-4 justify-start w-full">
-                <button
-                  onClick={() => router.push('/auth?mode=signup')}
-                  className="text-white px-8 py-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
-                  style={{ background: "linear-gradient(135deg, #7c3aed 0%, #9333ea 100%)", boxShadow: "0 8px 30px rgba(124,58,237,0.35)" }}
-                  onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 12px 40px rgba(124,58,237,0.5)")}
-                  onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 8px 30px rgba(124,58,237,0.35)")}
-                >
-                  Get Started <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => router.push('/auth?mode=login')}
-                  className="border text-slate-700 px-8 py-4 rounded-2xl font-bold text-sm transition-all shadow-sm cursor-pointer hover:bg-white"
-                  style={{ background: "rgba(255,255,255,0.7)", borderColor: "rgba(139,92,246,0.3)" }}
-                >
-                  Sign In
-                </button>
-              </div>
-            </AnimatedContent>
+              <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.3}>
+                <p className="text-lg sm:text-xl text-gray-400 mb-16 max-w-md font-light tracking-wide">
+                  Financial architectures built with precision
+                </p>
+              </AnimatedContent>
 
-          </div>
+              <AnimatedContent direction="vertical" distance={20} duration={0.6} delay={0.4}>
+                <div className="flex items-center gap-3">
+                  {/* ApexWealth Logo imitation */}
+                  <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+                    <svg viewBox="0 0 24 24" fill="#0A0A0A" className="w-8 h-8"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13h-13L12 6.5z"/></svg>
+                  </div>
+                  <span className="text-4xl font-bold text-white tracking-tight">ApexWealth</span>
+                </div>
+              </AnimatedContent>
+            </div>
 
-          {/* Right: Masonry Component */}
-          <div className="lg:col-span-7 xl:col-span-7 w-full h-[500px] sm:h-[600px] lg:h-[700px] pt-10 lg:pt-0">
-            <AnimatedContent direction="vertical" distance={40} duration={0.8} delay={0.3} className="h-full">
-              <div className="relative h-full w-full bg-transparent flex items-center justify-center">
-                <CardSwap width={700} height={500}>
-                  <Card>
-                    <img src="/app-screenshot-2.png" alt="App Screenshot 2" className="w-full h-full object-cover rounded-xl" />
-                  </Card>
-                  <Card>
-                    <img src="/app-screenshot-1.png" alt="App Screenshot 1" className="w-full h-full object-cover rounded-xl" />
-                  </Card>
-                  <Card>
-                    <img src="/app-screenshot-3.png" alt="App Screenshot 3" className="w-full h-full object-cover rounded-xl" />
-                  </Card>
-                </CardSwap>
-              </div>
-            </AnimatedContent>
+            {/* Right: Cascading Cards */}
+            <div className="lg:col-span-7 xl:col-span-7 w-full h-[500px] sm:h-[600px] lg:h-[700px] relative pt-10 lg:pt-0 perspective-1000">
+              <AnimatedContent direction="vertical" distance={40} duration={0.8} delay={0.3} className="h-full w-full relative">
+                
+                {/* Back Card */}
+                <div className="absolute top-[10%] right-[5%] w-[80%] max-w-xl aspect-[16/10] bg-[#111] rounded-xl border border-white/10 shadow-2xl overflow-hidden opacity-60 transform scale-[0.85] translate-x-[15%] -translate-y-[15%]">
+                  <div className="p-4 border-b border-white/10 bg-[#161616]">
+                    <div className="flex items-center gap-3 mb-1">
+                      <BarChart3 className="w-5 h-5 text-gray-400" />
+                      <h3 className="text-gray-200 font-medium text-sm tracking-wide">Automated Tracking</h3>
+                    </div>
+                    <p className="text-gray-500 text-xs">Seamlessly categorize expenses and sync transactions.</p>
+                  </div>
+                  <img src="/app-screenshot-3.png" alt="App Screenshot 3" className="w-full h-full object-cover opacity-50 grayscale-[50%]" />
+                </div>
+
+                {/* Middle Card */}
+                <div className="absolute top-[20%] right-[15%] w-[80%] max-w-xl aspect-[16/10] bg-[#111] rounded-xl border border-white/10 shadow-2xl overflow-hidden opacity-80 transform scale-[0.925] translate-x-[7.5%] -translate-y-[7.5%] z-10">
+                  <div className="p-4 border-b border-white/10 bg-[#161616]">
+                    <div className="flex items-center gap-3 mb-1">
+                      <Target className="w-5 h-5 text-gray-400" />
+                      <h3 className="text-gray-200 font-medium text-sm tracking-wide">Smart Budgets</h3>
+                    </div>
+                    <p className="text-gray-500 text-xs">Set goals and never exceed your monthly limits.</p>
+                  </div>
+                  <img src="/app-screenshot-2.png" alt="App Screenshot 2" className="w-full h-full object-cover opacity-70 grayscale-[30%]" />
+                </div>
+
+                {/* Front Card */}
+                <div className="absolute top-[30%] right-[25%] w-[80%] max-w-xl aspect-[16/10] bg-[#111] rounded-xl border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.8)] overflow-hidden z-20 transform">
+                  <div className="p-4 border-b border-white/10 bg-[#161616]">
+                    <div className="flex items-center gap-3 mb-1">
+                      <Sparkles className="w-5 h-5 text-gray-400" />
+                      <h3 className="text-gray-200 font-medium text-sm tracking-wide">Financial Analytics</h3>
+                    </div>
+                    <p className="text-gray-500 text-xs">Generate insights and visualize your wealth growth.</p>
+                  </div>
+                  <img src="/app-screenshot-1.png" alt="App Screenshot 1" className="w-full h-full object-cover" />
+                </div>
+
+              </AnimatedContent>
+            </div>
+
           </div>
         </div>
       </section>
