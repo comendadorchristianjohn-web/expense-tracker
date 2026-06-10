@@ -52,10 +52,10 @@ export default function ContactUs() {
     <div id="contact" className="w-full max-w-2xl mx-auto px-4 py-16">
       <div className="text-center mb-10">
         <AnimatedContent direction="vertical" distance={30} duration={0.6}>
-          <h2 className="text-4xl font-extrabold mb-4 tracking-tight text-slate-900">Get in Touch</h2>
+          <h2 className="text-4xl font-extrabold mb-4 tracking-tight text-white">Get in Touch</h2>
         </AnimatedContent>
         <AnimatedContent direction="vertical" distance={30} duration={0.6} delay={0.1}>
-          <p className="text-sm max-w-md mx-auto" style={{ color: "#475569" }}>
+          <p className="text-sm max-w-md mx-auto" style={{ color: "rgba(221, 214, 254, 0.85)" }}>
             Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
           </p>
         </AnimatedContent>
