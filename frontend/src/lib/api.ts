@@ -1,6 +1,6 @@
 const getBaseUrl = () => {
   if (typeof window !== "undefined" && window.location.hostname.includes("vercel.app")) {
-    return "https://expense-tracker-5mf6.onrender.com/api";
+    return "https://expense-tracker-5m16.onrender.com/api";
   }
 
   const defaultUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
