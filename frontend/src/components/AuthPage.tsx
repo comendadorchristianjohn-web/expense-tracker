@@ -97,7 +97,7 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
             {/* Right: GSAP CardSwap Animation */}
             <div className="lg:col-span-7 xl:col-span-7 w-full relative pt-10 lg:pt-0 overflow-visible" style={{ minHeight: "550px" }}>
               <AnimatedContent direction="vertical" distance={40} duration={0.8} delay={0.3} className="absolute inset-0 overflow-visible">
-                <div className="absolute right-0 top-0 overflow-visible" style={{ height: "320px", width: "100%" }}>
+                <div className="absolute right-0 top-0 overflow-visible" style={{ height: "450px", width: "100%" }}>
                   <CardSwap
                     width={700}
                     height={520}
