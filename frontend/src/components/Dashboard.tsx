@@ -296,7 +296,7 @@ export default function Dashboard({ activeTab, setActiveTab, user, currency }: D
             </span>
           </div>
           <div className="flex items-baseline gap-1.5 mt-1">
-            <span className={`text-2xl font-black ${netBalance >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
+            <span className={`text-2xl font-black ${netBalance >= 0 ? "text-violet-600" : "text-rose-600"}`}>
               {formatAmount(netBalance)}
             </span>
           </div>
@@ -338,8 +338,8 @@ export default function Dashboard({ activeTab, setActiveTab, user, currency }: D
         {/* Income History Table */}
         <div className="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-sm w-full">
           <div className="border-b border-slate-100 bg-slate-50/20 px-5 py-3.5">
-            <h3 className="text-sm font-bold text-emerald-700 flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <h3 className="text-sm font-bold text-violet-700 flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-violet-500" />
               Income History
             </h3>
           </div>
@@ -372,7 +372,7 @@ export default function Dashboard({ activeTab, setActiveTab, user, currency }: D
                             <span className="font-semibold text-slate-600 truncate max-w-[80px]">{tx.category.name}</span>
                           </div>
                         </td>
-                        <td className="py-3 px-4 text-xs font-bold text-emerald-600">
+                        <td className="py-3 px-4 text-xs font-bold text-violet-600">
                           +{formatAmount(tx.amount)}
                         </td>
                         <td className="py-3 px-4">

@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { History, User as UserIcon, LogOut, Check, X, Pencil, ChevronDown, Wallet } from "lucide-react";
+import { History, User as UserIcon, LogOut, ChevronDown, Wallet, Pencil } from "lucide-react";
 import { User } from "../lib/api";
 import AnimatedList from "./AnimatedList";
+import ProfileModal from "./ProfileModal";
 
 interface SidebarProps {
   activeTab: "dashboard" | "transactions" | "budgets";
@@ -31,14 +32,15 @@ const CURRENCIES = [
   { code: "HKD", flag: "🇭🇰", name: "Hong Kong Dollar",    symbol: "HK$" },
 ];
 
-const STORAGE_KEY = "expense_tracker_display_name";
-
 export default function Sidebar({ activeTab, setActiveTab, user, currency, setCurrency }: SidebarProps) {
-  const [displayName, setDisplayName] = useState<string>("");
-  const [isEditing, setIsEditing] = useState(false);
-  const [editValue, setEditValue] = useState("");
+  const [localUser, setLocalUser] = useState<User | null>(user);
+  const [showProfileModal, setShowProfileModal] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
   const currencyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setLocalUser(user);
+  }, [user]);
 
   // Close currency dropdown on outside click
   useEffect(() => {
@@ -51,36 +53,7 @@ export default function Sidebar({ activeTab, setActiveTab, user, currency, setCu
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  // Load saved name from localStorage (or fall back to user.name)
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      setDisplayName(saved);
-    } else if (user?.name) {
-      setDisplayName(user.name);
-    }
-  }, [user]);
-
-  const startEdit = () => {
-    setEditValue(displayName);
-    setIsEditing(true);
-  };
-
-  const saveName = () => {
-    const trimmed = editValue.trim();
-    if (trimmed) {
-      setDisplayName(trimmed);
-      localStorage.setItem(STORAGE_KEY, trimmed);
-    }
-    setIsEditing(false);
-  };
-
-  const cancelEdit = () => {
-    setIsEditing(false);
-  };
-
   const handleSignOut = () => {
-    localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem("apexwealth_auth_token");
     window.location.reload();
   };
@@ -102,40 +75,26 @@ export default function Sidebar({ activeTab, setActiveTab, user, currency, setCu
       {/* User Info — click name to edit */}
       <div className="px-5 py-4 border-b border-slate-100">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-100 text-violet-600 shrink-0">
-            <span className="text-xs font-bold uppercase">
-              {displayName?.[0] ?? "?"}
-            </span>
-          </div>
+          <button 
+            onClick={() => setShowProfileModal(true)}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 text-violet-600 shrink-0 overflow-hidden border border-violet-200 hover:ring-2 hover:ring-violet-400 hover:ring-offset-1 transition-all cursor-pointer"
+            title="Edit Profile"
+          >
+            {localUser?.avatar ? (
+              <img src={localUser.avatar} alt="Profile" className="h-full w-full object-cover" />
+            ) : (
+              <span className="text-sm font-bold uppercase">
+                {localUser?.name?.[0] ?? "?"}
+              </span>
+            )}
+          </button>
 
-          {isEditing ? (
-            <div className="flex items-center gap-1 flex-1 min-w-0">
-              <input
-                autoFocus
-                value={editValue}
-                onChange={e => setEditValue(e.target.value)}
-                onKeyDown={e => { if (e.key === "Enter") saveName(); if (e.key === "Escape") cancelEdit(); }}
-                className="w-full text-xs font-semibold text-slate-700 border-b border-violet-500 outline-none bg-transparent"
-              />
-              <button onClick={saveName} className="shrink-0 text-emerald-500 hover:text-emerald-600">
-                <Check className="h-3.5 w-3.5" />
-              </button>
-              <button onClick={cancelEdit} className="shrink-0 text-slate-400 hover:text-slate-600">
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-1.5 flex-1 min-w-0">
-              <h4 className="truncate text-xs font-semibold text-slate-700">{displayName}</h4>
-              <button
-                onClick={startEdit}
-                title="Edit name"
-                className="shrink-0 text-slate-300 hover:text-slate-500 transition-colors"
-              >
-                <Pencil className="h-3 w-3" />
-              </button>
-            </div>
-          )}
+          <div className="flex items-center gap-1.5 flex-1 min-w-0 group cursor-pointer" onClick={() => setShowProfileModal(true)}>
+            <h4 className="truncate text-sm font-bold text-slate-700 group-hover:text-violet-600 transition-colors">
+              {localUser?.name || "User"}
+            </h4>
+            <Pencil className="h-3 w-3 text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity" />
+          </div>
         </div>
       </div>
 
@@ -217,6 +176,14 @@ export default function Sidebar({ activeTab, setActiveTab, user, currency, setCu
           <span>Sign Out</span>
         </button>
       </div>
+
+      {showProfileModal && localUser && (
+        <ProfileModal 
+          user={localUser} 
+          onClose={() => setShowProfileModal(false)} 
+          onUpdate={(updatedUser) => setLocalUser(updatedUser)} 
+        />
+      )}
     </aside>
   );
 }

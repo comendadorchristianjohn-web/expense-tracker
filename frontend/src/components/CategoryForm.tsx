@@ -26,10 +26,10 @@ export default function CategoryForm({
   const colors = [
     "#ef4444", // Rose/Red
     "#f59e0b", // Amber/Orange
-    "#10b981", // Emerald/Green
+    "#10b981", // violet/Green
     "#06b6d4", // Cyan/Teal
     "#3b82f6", // Blue
-    "#8b5cf6", // Violet/Purple
+    "#8b5cf6", // violet/Purple
     "#ec4899", // Pink
     "#6b7280", // Gray
   ];

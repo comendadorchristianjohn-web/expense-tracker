@@ -41,8 +41,9 @@ export default function Home() {
         setStoredToken(null);
         setUser(null);
       } else {
+        const hostUrl = typeof window !== 'undefined' ? `${window.location.protocol}//${window.location.hostname}:5000` : 'http://localhost:5000';
         setError(
-          "Cannot connect to the backend server. Please verify the Express server is running on http://localhost:5000 and the database is seeded."
+          `Cannot connect to the backend server. Please verify the Express server is running on ${hostUrl} and the database is seeded.`
         );
       }
     } finally {
@@ -50,6 +51,7 @@ export default function Home() {
     }
   };
 
+  // Fetch user on mount
   useEffect(() => {
     fetchUser();
   }, []);
@@ -86,9 +88,9 @@ export default function Home() {
     );
   }
 
-  // Show Auth Page if user is not authenticated
+  // Show landing page if user is not authenticated
   if (!user) {
-    return <AuthPage onSuccess={(u) => setUser(u)} />;
+    return <AuthPage onSuccess={(u) => setUser(u)} />
   }
 
   return (

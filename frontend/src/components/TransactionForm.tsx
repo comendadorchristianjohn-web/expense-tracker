@@ -175,7 +175,7 @@ function TransactionForm({
                 onClick={() => setType("INCOME")}
                 className={`rounded-lg py-2 text-sm font-semibold transition-all ${
                   type === "INCOME"
-                    ? "bg-emerald-500 text-white shadow-sm"
+                    ? "bg-violet-500 text-white shadow-sm"
                     : "text-slate-500 hover:text-slate-700"
                 }`}
               >

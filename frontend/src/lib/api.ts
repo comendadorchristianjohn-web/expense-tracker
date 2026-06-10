@@ -1,4 +1,16 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const getBaseUrl = () => {
+  const defaultUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+  if (typeof window !== "undefined") {
+    // If accessing via local network IP (e.g. 192.168.x.x) from a new device,
+    // replace localhost in the API URL with the actual device IP to prevent connection timeouts.
+    if (window.location.hostname !== "localhost" && defaultUrl.includes("localhost")) {
+      return defaultUrl.replace("localhost", window.location.hostname);
+    }
+  }
+  return defaultUrl;
+};
+
+const BASE_URL = getBaseUrl();
 
 const TOKEN_KEY = "apexwealth_auth_token";
 
@@ -23,6 +35,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  avatar?: string;
   createdAt: string;
 }
 
@@ -140,6 +153,11 @@ export const api = {
 
   // User
   getDefaultUser: () => request<User>("/user"),
+  updateProfile: (data: { name?: string; avatar?: string }) =>
+    request<User>("/user", {
+      method: "PUT",
+      body: JSON.stringify(data),
+    }),
 
   // Categories
   getCategories: () => request<Category[]>("/categories"),
@@ -236,5 +254,22 @@ export const api = {
     if (month !== undefined) params.append("month", String(month));
     if (year !== undefined) params.append("year", String(year));
     return request<DashboardSummary>(`/analytics/summary?${params.toString()}`);
+  },
+
+  submitContactForm: async (data: { name: string; email: string; message: string }) => {
+    const response = await fetch(`${BASE_URL}/contact`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.error || "Failed to send message");
+    }
+
+    return response.json();
   },
 };
