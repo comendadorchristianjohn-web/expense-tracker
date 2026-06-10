@@ -27,7 +27,7 @@ export default function AuthPage({ onSuccess }: AuthPageProps) {
         items={[
           { label: 'Home', ariaLabel: 'Home', link: '#home' },
           { label: 'Features', ariaLabel: 'Features', link: '#features' },
-          { label: 'Contact Us', ariaLabel: 'Contact Us', link: '#contact' }
+          { label: 'Contact', ariaLabel: 'Contact', link: '#contact' }
         ]}
         socialItems={[
           { label: 'GitHub', link: 'https://github.com/comendadorchristianjohn-web' },
