@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import prisma from "../db";
+import { prisma } from "../db";
 
 export const submitContact = async (req: Request, res: Response): Promise<void> => {
   try {
