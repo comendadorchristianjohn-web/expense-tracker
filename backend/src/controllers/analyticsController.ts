@@ -103,6 +103,22 @@ export const getDashboardSummary = async (req: AuthenticatedRequest, res: Respon
     const monthlyTrend = [];
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+    const oldestMonthDate = new Date(parsedYear, parsedMonth - 1 - 5, 1, 0, 0, 0);
+    const newestMonthDate = new Date(parsedYear, parsedMonth, 0, 23, 59, 59, 999);
+
+    const sixMonthTransactions = await prisma.transaction.findMany({
+      where: {
+        userId: String(userId),
+        date: {
+          gte: oldestMonthDate,
+          lte: newestMonthDate,
+        },
+      },
+      include: {
+        category: true,
+      },
+    });
+
     for (let i = 5; i >= 0; i--) {
       const targetMonthDate = new Date(parsedYear, parsedMonth - 1 - i, 1);
       const m = targetMonthDate.getMonth() + 1;
@@ -111,26 +127,16 @@ export const getDashboardSummary = async (req: AuthenticatedRequest, res: Respon
       const start = new Date(y, m - 1, 1, 0, 0, 0);
       const end = new Date(y, m, 0, 23, 59, 59, 999);
 
-      const txs = await prisma.transaction.findMany({
-        where: {
-          userId: String(userId),
-          date: {
-            gte: start,
-            lte: end,
-          },
-        },
-        include: {
-          category: true,
-        },
-      });
-
       let inc = 0;
       let exp = 0;
-      txs.forEach((t) => {
-        if (t.category.type === "INCOME") {
-          inc += t.amount;
-        } else {
-          exp += t.amount;
+
+      sixMonthTransactions.forEach((t) => {
+        if (t.date >= start && t.date <= end) {
+          if (t.category.type === "INCOME") {
+            inc += t.amount;
+          } else {
+            exp += t.amount;
+          }
         }
       });
 

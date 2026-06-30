@@ -43,6 +43,10 @@ model Transaction {
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([categoryId])
+  @@index([date])
 }
 
 model Budget {
@@ -61,6 +65,8 @@ model Budget {
   updatedAt   DateTime @updatedAt
 
   @@unique([userId, categoryId, month, year])
+  @@index([userId])
+  @@index([categoryId])
 }
 
 model ContactMessage {

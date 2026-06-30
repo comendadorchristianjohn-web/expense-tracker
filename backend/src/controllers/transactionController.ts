@@ -49,6 +49,7 @@ export const getTransactions = async (req: AuthenticatedRequest, res: Response) 
       orderBy: {
         date: "desc",
       },
+      take: 200,
     });
 
     return res.json(transactions);
